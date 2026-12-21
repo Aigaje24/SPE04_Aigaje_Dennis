@@ -36,8 +36,11 @@ int main(void) {
     printf("RECEPTOR: Mensaje recibido: \"%s\"\n", datos->mensaje);
 
     /* Bloque 5: Procesar el mensaje y devolver la respuesta (version base) */
-    for (int i = 0; datos->mensaje[i] != '\0'; i++) {
-        datos->mensaje[i] = (char)toupper((unsigned char)datos->mensaje[i]);
+    int len = (int)strlen(datos->mensaje);
+    for (int i = 0; i < len / 2; i++) {
+        char temp = datos->mensaje[i];
+        datos->mensaje[i] = datos->mensaje[len - 1 - i];
+        datos->mensaje[len - 1 - i] = temp;
     }
 
     datos->estado = 2;
@@ -47,4 +50,3 @@ int main(void) {
     munmap(datos, sizeof(DatosCompartidos));
     return 0;
 }
-
